@@ -2,7 +2,9 @@
 	<div class="app-slider">
 		<div class="app-slider__logo">
 			<img src="/logo.png" />
-			<span v-if="!app.isFold || browser.isMini">{{ app.info.name }}</span>
+			<span style="font-size: 18px" v-if="!app.isFold || browser.isMini">{{
+				app.info.name
+			}}</span>
 		</div>
 
 		<div class="app-slider__container">
