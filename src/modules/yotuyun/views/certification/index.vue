@@ -51,9 +51,37 @@ const Table = useTable({
 		{
 			label: '姓名/企业',
 			prop: 'p_realName',
-			minWidth: 130,
+			minWidth: 140,
 			formatter: (row: any) => row.p_realName || row.e_companyName || '-'
 		},
+
+		{
+			label: '银行卡号/企业账户',
+			prop: 'p_bankCardNumber',
+			minWidth: 150,
+			formatter: (row: any) => row.p_bankCardNumber || row.e_account || '-'
+		},
+		{
+			label: '身份证件/营业职照',
+			prop: 'p_idcardFront',
+			minWidth: 120,
+			formatter: (row: any) => row.p_idcardNumber || row.e_businessLicense || '-',
+
+			component: { name: 'cl-image' }
+		},
+		{
+			label: '身份证号/统一信用代码',
+			prop: 'p_idcardNumber',
+			minWidth: 150,
+			formatter: (row: any) => row.p_idcardNumber || row.e_creditCode || '-'
+		},
+		{
+			label: '手机号',
+			prop: 'p_bankPhoneNumber',
+			minWidth: 120,
+			formatter: (row: any) => row.p_bankPhoneNumber || row.e_legalPersonPhoneNumber || '-'
+		},
+
 		{ label: '结算周期', prop: 'billingCycle', minWidth: 90, dict: billingCycle },
 		{ label: '状态', prop: 'status', minWidth: 100, dict: status },
 		{ label: '拒绝原因', prop: 'rejectReason', minWidth: 150, showOverflowTooltip: true },
@@ -117,5 +145,7 @@ const Upsert = useUpsert({
 	]
 });
 
-const Crud = useCrud({ service: service.yotuyun.certification });
+const Crud = useCrud({ service: service.yotuyun.certification }, app => {
+	app.refresh();
+});
 </script>
